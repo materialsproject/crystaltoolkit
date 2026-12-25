@@ -26,3 +26,15 @@ def test_repr_without_structure():
     expected = "StructureMoleculeComponent(formula=None, atoms=None)"
     assert repr(component) == expected
     assert str(component) == expected
+
+def test_unlabeled_bonds_have_no_tooltip():
+    scene = StructureMoleculeComponent(NaK).initial_data["scene"]
+
+    bonds = []
+    for sub_sceene in scene["contents"]:
+        if sub_sceene["name"] == "bonds":
+            bonds = sub_sceene["contents"]
+
+    assert bonds
+    for bond in bonds:
+        assert not bond["tooltip"]

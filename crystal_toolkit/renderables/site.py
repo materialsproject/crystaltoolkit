@@ -194,7 +194,7 @@ def get_site_scene(
         # TODO: can cause a bug if all vertices almost co-planar
         # necessary to include center site in case it's outside polyhedra
         all_positions = [self.coords]
-        name_cyl = " "
+        name_cyl = ""
 
         if edge_weight_name_mapping is None:
             edge_weight_name_mapping = {"weight": "bond order"}
